@@ -1,0 +1,6 @@
+
+> stellarops-indexer@1.0.0 dev
+> tsx watch src/server/server.ts
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+StellarOps Indexer listening on port 4000 

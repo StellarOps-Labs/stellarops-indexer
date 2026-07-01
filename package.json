@@ -1,0 +1,43 @@
+{
+    "name":  "stellarops-indexer",
+    "version":  "1.0.0",
+    "description":  "Open-source backend API for indexing Stellar and Soroban contributor workflow data.",
+    "main":  "dist/server/server.js",
+    "scripts":  {
+                    "dev":  "tsx watch src/server/server.ts",
+                    "build":  "tsc -p tsconfig.build.json",
+                    "start":  "node dist/server/server.js",
+                    "lint":  "eslint .",
+                    "typecheck":  "tsc --noEmit",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest"
+                },
+    "keywords":  [
+                     "stellar",
+                     "soroban",
+                     "github",
+                     "indexer",
+                     "open-source",
+                     "maintainer-tools"
+                 ],
+    "author":  "StellarOps Labs",
+    "license":  "MIT",
+    "type":  "module",
+    "dependencies":  {
+                         "cors":  "^2.8.6",
+                         "dotenv":  "^17.4.2",
+                         "express":  "^5.2.1"
+                     },
+    "devDependencies":  {
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.6",
+                            "@types/node":  "^26.1.0",
+                            "@types/supertest":  "^7.2.0",
+                            "eslint":  "^10.6.0",
+                            "supertest":  "^7.2.2",
+                            "tsx":  "^4.22.4",
+                            "typescript":  "^6.0.3",
+                            "typescript-eslint":  "^8.62.1",
+                            "vitest":  "^4.1.9"
+                        }
+}
