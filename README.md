@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StellarOps Indexer
 
 Backend API for indexing GitHub contributor workflow data for Stellar and Soroban open-source projects.
@@ -104,3 +105,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Good tasks should include the problem, e
 ## License
 
 MIT
+=======
+# stellarops-indexer
+API for indexing GitHub issues, pull requests, labels, and contributor activity for Stellar/Soroban open-source projects.
+>>>>>>> 82c9c94563cc47b88b84246a5f0384fcbd9441fd
