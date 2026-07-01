@@ -79,6 +79,30 @@ Returns one issue or a 404 response.
   "mockMode": true
 }
 ```
+## GET /contributors/summary
+
+Returns contributor activity summaries with derived fields for dashboard views.
+
+```json
+{
+  "summaries": [
+    {
+      "id": "contributor-1",
+      "username": "dev-soroban",
+      "profileUrl": "https://github.com/dev-soroban",
+      "assignedIssues": 2,
+      "openPullRequests": 1,
+      "mergedPullRequests": 4,
+      "completedIssues": 3,
+      "totalActivity": 10,
+      "completionRate": 0.3,
+      "reviewWorkload": 3
+    }
+  ],
+  "count": 1,
+  "mockMode": true
+}
+```
 
 ## POST /index/mock
 

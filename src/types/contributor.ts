@@ -7,3 +7,8 @@ export interface Contributor {
   mergedPullRequests: number;
   completedIssues: number;
 }
+export interface ContributorActivitySummary extends Contributor {
+  totalActivity: number;
+  completionRate: number;
+  reviewWorkload: number;
+}
