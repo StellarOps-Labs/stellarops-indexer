@@ -3,7 +3,7 @@ import type { Issue } from "../types/issue.js";
 import type { Label } from "../types/label.js";
 import type { PullRequest } from "../types/pullRequest.js";
 import type { Repository } from "../types/repository.js";
-import type { Store } from "./store.js";
+import type { PaginatedResult, PaginationOptions, Store } from "./store.js";
 
 export class MemoryStore implements Store {
   private repositories: Repository[] = [];
@@ -26,6 +26,23 @@ export class MemoryStore implements Store {
 
   getIssues(): Issue[] {
     return [...this.issues];
+  }
+
+  getIssuesPage(options: PaginationOptions): PaginatedResult<Issue> {
+    const total = this.issues.length;
+    const startIndex = (options.page - 1) * options.limit;
+    const totalPages = Math.ceil(total / options.limit);
+    const items = this.issues.slice(startIndex, startIndex + options.limit);
+
+    return {
+      items,
+      total,
+      page: options.page,
+      limit: options.limit,
+      totalPages,
+      hasNextPage: options.page < totalPages,
+      hasPreviousPage: options.page > 1
+    };
   }
 
   getIssueById(id: string): Issue | undefined {
