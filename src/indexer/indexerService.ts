@@ -16,7 +16,12 @@ export class IndexerService {
     private readonly store: Store
   ) {}
 
-  async indexMockData(): Promise<IndexSummary> {
+  /**
+   * Fetch all data from the configured adapter (mock or live) and write it
+   * into the in-memory store. Returns an {@link IndexSummary} describing
+   * how many records were indexed.
+   */
+  async indexData(): Promise<IndexSummary> {
     const [repositories, issues, pullRequests, labels, contributors] = await Promise.all([
       this.adapter.getRepositories(),
       this.adapter.getIssues(),
@@ -39,5 +44,13 @@ export class IndexerService {
       contributors: contributors.length,
       indexedAt: new Date().toISOString()
     };
+  }
+
+  /**
+   * @deprecated Use {@link indexData} instead. Kept for backward compatibility
+   * with callers that reference `indexMockData` directly.
+   */
+  async indexMockData(): Promise<IndexSummary> {
+    return this.indexData();
   }
 }
