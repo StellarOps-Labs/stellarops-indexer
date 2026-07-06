@@ -91,6 +91,7 @@ function makeStubStore(): Store {
   return {
     setRepositories: vi.fn(),
     getRepositories: vi.fn().mockReturnValue([]),
+    upsertRepository: vi.fn(),
     setIssues: vi.fn(),
     getIssues: vi.fn().mockReturnValue([]),
     getIssueById: vi.fn().mockReturnValue(undefined),
