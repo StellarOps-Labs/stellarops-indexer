@@ -11,6 +11,3 @@ export interface GithubAdapter {
   getLabels(): Promise<Label[]>;
   getContributors(): Promise<Contributor[]>;
 }
-
-// TODO: add real GitHub API integration
-// TODO: add rate limit handling
