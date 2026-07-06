@@ -7,6 +7,7 @@ import type { Repository } from "../types/repository.js";
 export interface Store {
   setRepositories(repositories: Repository[]): void;
   getRepositories(): Repository[];
+  upsertRepository(repository: Repository): void;
   setIssues(issues: Issue[]): void;
   getIssues(): Issue[];
   getIssueById(id: string): Issue | undefined;

@@ -17,7 +17,7 @@ All endpoints return JSON. Mock mode is enabled by default.
 
 ## GET /repositories
 
-Returns indexed repositories.
+Returns all repositories currently held in the in-memory store.
 
 ```json
 {
@@ -25,6 +25,59 @@ Returns indexed repositories.
   "count": 1,
   "mockMode": true
 }
+```
+
+## POST /repositories/import
+
+Imports a single repository into the store by `owner` and `name`. Existing
+store data (other repositories, issues, labels, etc.) is preserved.
+
+In mock mode the adapter returns its fixed dataset. When the requested
+`owner/name` does not exactly match a mock entry, the first mock repository
+is returned with the requested identifiers overlaid — so callers always
+receive a well-formed response without needing GitHub credentials.
+
+**Request body**
+
+```json
+{
+  "owner": "stellar",
+  "name": "stellar-core"
+}
+```
+
+| Field | Type | Required | Validation |
+|-------|------|----------|------------|
+| `owner` | string | ✅ | Non-empty; only `[a-zA-Z0-9_.-]` |
+| `name` | string | ✅ | Non-empty; only `[a-zA-Z0-9_.-]` |
+
+**201 Success**
+
+```json
+{
+  "repository": {
+    "id": "stellar-stellar-core",
+    "name": "stellar-core",
+    "owner": "stellar",
+    "url": "https://github.com/stellar/stellar-core",
+    "description": "Stellar core implementation",
+    "primaryTopic": "soroban",
+    "issueCount": 5,
+    "pullRequestCount": 3,
+    "readinessScore": 86,
+    "createdAt": "2026-07-01T12:00:00.000Z",
+    "updatedAt": "2026-07-01T12:00:00.000Z"
+  },
+  "imported": true,
+  "mockMode": true,
+  "importedAt": "2026-07-06T17:00:00.000Z"
+}
+```
+
+**400 Validation error**
+
+```json
+{ "error": "Missing required field: owner must be a non-empty string." }
 ```
 
 ## GET /issues
@@ -104,9 +157,28 @@ Returns contributor activity summaries with derived fields for dashboard views.
 }
 ```
 
+## POST /index
+
+Triggers a full index run using the configured adapter (mock or live). All
+five resource types are fetched and written into the in-memory store.
+
+```json
+{
+  "summary": {
+    "repositories": 2,
+    "issues": 5,
+    "pullRequests": 3,
+    "labels": 5,
+    "contributors": 3,
+    "indexedAt": "2026-07-01T12:00:00.000Z"
+  },
+  "mockMode": true
+}
+```
+
 ## POST /index/mock
 
-Refreshes mock data into memory.
+Stable alias for `POST /index`. Kept for backward compatibility.
 
 ```json
 {

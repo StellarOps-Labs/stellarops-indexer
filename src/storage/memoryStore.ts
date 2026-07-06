@@ -20,6 +20,15 @@ export class MemoryStore implements Store {
     return [...this.repositories];
   }
 
+  upsertRepository(repository: Repository): void {
+    const index = this.repositories.findIndex((r) => r.id === repository.id);
+    if (index !== -1) {
+      this.repositories[index] = repository;
+    } else {
+      this.repositories.push(repository);
+    }
+  }
+
   setIssues(issues: Issue[]): void {
     this.issues = [...issues];
   }

@@ -43,7 +43,7 @@ export const createApp = () => {
   app.use(express.json());
 
   app.use("/health", healthRouter);
-  app.use("/repositories", repositoriesRouter(store));
+  app.use("/repositories", repositoriesRouter(store, indexerService));
   app.use("/issues", issuesRouter(store));
   app.use("/pull-requests", pullRequestsRouter(store));
   app.use("/labels", labelsRouter(store));
