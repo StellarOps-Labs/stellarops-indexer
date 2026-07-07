@@ -22,6 +22,16 @@ describe("MemoryStore", () => {
     ]);
 
     expect(store.getIssueById("issue-1")?.title).toBe("Issue");
+    expect(store.getIssuesPage({ page: 1, limit: 1 })).toEqual({
+      items: store.getIssues(),
+      total: 1,
+      page: 1,
+      limit: 1,
+      totalPages: 1,
+      hasNextPage: false,
+      hasPreviousPage: false
+    });
+
     store.clear();
     expect(store.getIssues()).toHaveLength(0);
   });

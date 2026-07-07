@@ -82,12 +82,21 @@ receive a well-formed response without needing GitHub credentials.
 
 ## GET /issues
 
-Returns indexed issues.
+Returns indexed issues. Supports `page` and `limit` query parameters for pagination.
+`page` defaults to `1`, `limit` defaults to `25`, and `limit` must be no greater than `100`.
 
 ```json
 {
   "issues": [{ "id": "issue-1", "number": 101, "title": "Add wallet connection error state" }],
   "count": 1,
+  "pagination": {
+    "page": 1,
+    "limit": 25,
+    "total": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
   "mockMode": true
 }
 ```
